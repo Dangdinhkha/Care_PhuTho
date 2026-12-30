@@ -8,12 +8,14 @@
 <p>Dữ liệu nền phục vụ đánh giá nguy cơ hạn hán tháng 1–6/2027 cho sinh kế nông nghiệp tại tỉnh Phú Thọ. Trang này chưa có bản đồ nguy cơ hạn hán theo tháng.</p></div></header>
 <nav aria-label="Mục lục"><div class="kh"><a href="#bando">Bản đồ tương tác</a><a href="#mua">Đặc điểm mưa</a><a href="#bo">Bộ bản đồ</a><a href="#tor">Yêu cầu của ToR</a><a href="#tai">Tải dữ liệu</a><a href="#nguon">Nguồn và giới hạn</a></div></nav>
 <main>
-<section id="bando"><div class="kh"><h2>Bản đồ tương tác</h2><p class="dan">Chọn một chuyên đề, rồi bấm vào tiểu lưu vực, ô mưa, trạm hoặc xã để xem số liệu.</p>
+<section id="bando"><div class="kh"><h2>Bản đồ tương tác</h2><p class="dan">Chọn một chuyên đề, rồi bấm vào tiểu lưu vực, ô mưa, sông, hồ, trạm hoặc xã để xem số liệu.</p>
 <div class="map"><div class="bk"><h3>Đến xã</h3><div class="nut" id="toi"></div>
 <h3><label for="cd" style="padding:0">Chuyên đề</label></h3><select id="cd"></select><div class="cg" id="cg"></div>
 <h3>Lớp phủ</h3><div id="lp"></div><h3>Bản đồ nền</h3><div class="nut" id="nen"></div></div><div id="ban"><div id="m" style="position:absolute;inset:0"></div></div></div>
 <p class="ghi">Hiển thị theo WGS 84 / Pseudo-Mercator (EPSG:3857); dữ liệu tính trong WGS 84 / UTM 48N (EPSG:32648). Lưu lượng của mỗi tiểu lưu vực là trị số tại cửa ra, tính cho toàn bộ diện tích phía thượng lưu.</p>
-<h3 style="margin-top:26px">Ba xã trong vài con số</h3><div class="bang"><table id="tkxa"></table></div></div></section>
+<h3 style="margin-top:26px">Ba xã trong vài con số</h3><div class="bang"><table id="tkxa"></table></div>
+<h3 style="margin-top:26px">Hồ chứa lớn lân cận</h3><div class="bang"><table id="tkho"></table></div>
+<p class="ghi">Phạm vi mặt nước lấy từ ESA WorldCover 2021, có thể khác hiện nay theo mực nước hồ. Dung tích hồ Hòa Bình theo <a href="https://datafiles.chinhphu.vn/cpp/files/vbpq/2026/10/1936_qd-ttg_06102026_4-signed_1.pdf">quy trình vận hành liên hồ chứa sông Hồng (2026)</a>; hồ Quan Sơn theo <a href="https://sonnmt.hanoi.gov.vn/images/1b.%20quy%20trnh%20vh%20h%20qs.pdf">quy trình vận hành của Hà Nội</a>; hồ Cửa Đạt và Hủa Na theo báo cáo kịch bản nguồn nước lưu vực sông Mã (Cục Quản lý tài nguyên nước, 7/2025). hồ Trung Sơn theo <a href="https://en.wikipedia.org/wiki/Trung_S%C6%A1n_Dam">Wikipedia</a>, cần đối chiếu. Dấu “–” là chưa có nguồn đủ tin cậy.</p></div></section>
 
 <section id="mua"><div class="kh"><h2>Đặc điểm mưa từ dữ liệu vệ tinh</h2>
 <p class="dan">Mưa theo ngày và tháng của NASA GPM IMERG, 1/1998 đến 11/2026, ô lưới 0,1° (khoảng 11 km), lấy trung bình theo diện tích từng xã.</p>
@@ -65,4 +67,4 @@
 <p class="ghi">SPI là chỉ số chuẩn hóa mưa: từ −1,0 trở xuống là khô, từ −1,5 trở xuống là khô nặng. SPI tính bằng phân bố gamma theo từng tháng, thời kỳ nền 1998–2025. SPI chỉ xét mưa, chưa xét bốc hơi, đất và nguồn nước tưới, nên không thay cho bản đồ nguy cơ hạn hán.</p></div></section></main>
 <footer><div class="kh">Lập ngày 30/12/2026. Trang chuyên môn, không phải trang chính thức của CARE hay cơ quan nhà nước. Bản đồ nền © OpenStreetMap contributors; ảnh vệ tinh © Esri, Maxar, Earthstar Geographics.</div></footer>
 <dialog id="dl"><div class="d"><span id="dt"></span><form method="dialog" class="nut"><button>Đóng</button></form></div><div class="k"><img id="di" alt=""></div></dialog>
-<script src="lib/maplibre-gl.js"></script><script src="data/data.js"></script><script src="data/mua.js"></script><script src="js/bando.js"></script><script src="js/mua.js"></script></body></html>
+<script src="lib/maplibre-gl.js"></script><script src="data/data.js"></script><script src="data/songho.js"></script><script src="data/mua.js"></script><script src="js/bando.js"></script><script src="js/mua.js"></script></body></html>

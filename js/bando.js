@@ -23,7 +23,7 @@ function LVL(){const c=DEMMAU,l=[0,50,100,200,300,400,600,800,1000,1200];return 
 const LOP={xa:['Ranh giới ba xã',1,'#d7191c'],lancan:['Xã lân cận',0,'#6b6b6b'],song:['Mạng lưới sông, suối',1,'#1f6fb5'],ho:['Hồ chứa lớn lân cận',1,'#0a7fd0'],khe:['Khe suối trích từ DEM',0,'#7fb9dd'],cuara:['Cửa ra tiểu lưu vực',0,'#111'],tram:['Trạm khí tượng thủy văn',1,'']};
 const TR={'Khí tượng':'#e08214','Thủy văn':'#1b7837','Chất lượng nước':'#762a83','Thủy điện':'#222'};
 const LY={xa:['xa-v','xa-t'],lancan:['lancan-l'],song:['song2-n','song2-l'],ho:['ho-v','ho-l'],khe:['khe-l'],cuara:['cuara-c'],tram:['tram-c']};
-const NEN={osm:['Đường phố',['https://tile.openstreetmap.org/{z}/{x}/{y}.png'],'© OpenStreetMap contributors'],anh:['Ảnh vệ tinh',['https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}'],'Ảnh © Esri, Maxar, Earthstar Geographics'],trang:['Nền trắng']};
+const NEN={osm:['Đường và địa hình',['https://server.arcgisonline.com/ArcGIS/rest/services/World_Topo_Map/MapServer/tile/{z}/{y}/{x}'],'Bản đồ © Esri và các nguồn đóng góp, gồm OpenStreetMap contributors'],anh:['Ảnh vệ tinh',['https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}'],'Ảnh © Esri, Maxar, Earthstar Geographics'],trang:['Nền trắng']};
 const hop=fs=>{let a=180,b=90,c=-180,d=-90;const w=x=>typeof x[0]==='number'?(a=Math.min(a,x[0]),c=Math.max(c,x[0]),b=Math.min(b,x[1]),d=Math.max(d,x[1])):x.forEach(w);fs.forEach(f=>w(f.geometry.coordinates));return[[a,b],[c,d]]};
 const RONG=[[104.62,19.8],[105.85,21.25]],DAU=innerWidth>860?[[104.76,20.42],[105.72,20.96]]:hop(D.xa.features);
 // dung tích: triệu m³, nguồn ghi ở bảng hồ chứa
@@ -55,7 +55,7 @@ $('#nen').onclick=e=>{const n=e.target.dataset.n;if(!n)return;document.querySele
 chugiai();
 try{
  const src={},lay=[{id:'bg',type:'background',paint:{'background-color':'#f3f5f4'}}];
- for(const k of['osm','anh']){src[k]={type:'raster',tiles:NEN[k][1],tileSize:256,maxzoom:18,attribution:NEN[k][2]};lay.push({id:'n-'+k,type:'raster',source:k,layout:{visibility:k==='anh'?'visible':'none'},paint:k==='osm'?{'raster-saturation':-.55,'raster-opacity':.8}:{}})}
+ for(const k of['osm','anh']){src[k]={type:'raster',tiles:NEN[k][1],tileSize:256,maxzoom:18,attribution:NEN[k][2]};lay.push({id:'n-'+k,type:'raster',source:k,layout:{visibility:k==='anh'?'visible':'none'},paint:{}})}
  for(const k in D.lop)for(const[n,b]of D.lop[k]){src['r-'+n]={type:'image',url:`anh/lop/${n}.webp`,coordinates:[[b[0],b[3]],[b[2],b[3]],[b[2],b[1]],[b[0],b[1]]]};lay.push({id:'r-'+n,type:'raster',source:'r-'+n,layout:{visibility:'none'},paint:{'raster-opacity':.88,'raster-resampling':'nearest','raster-fade-duration':0}})}
  for(const k of['song2','ho','mua','tlv','lancan','khe','xa','cuara','tram'])src[k]={type:'geojson',data:D[k]};
  const V=(id,v)=>({visibility:v?'visible':'none'});

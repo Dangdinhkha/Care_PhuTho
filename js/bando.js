@@ -12,6 +12,7 @@ CD={
  M_1th:{n:'Nguồn nước',t:'Mô đun dòng chảy tháng kiệt',l:'tlv',b:[5.5,6.5,7.5],m:['#f6e8c3','#c7e3df','#5ab4ac','#01665e'],d:'l/s/km²',s:1,g:'Lượng nước tháng kiệt trên mỗi km², trung bình nhiều năm. Trị số thấp nghĩa là ít nước mùa kiệt.'},
  W0:{n:'Nguồn nước',t:'Tổng lượng dòng chảy năm',l:'tlv',b:[6,15,50,150],m:XANH,d:'triệu m³/năm',s:1,g:'Tại cửa ra, từ mô đun dòng chảy năm của MapBase (không thuộc TCVN 13615).'},
  Qmax1:{n:'Nguồn nước',t:'Đỉnh lũ thiết kế P = 1%',l:'tlv',b:[150,300,600,1000],m:['#efe3f3','#d0b3dc','#a97fc0','#7b4a9b','#4a1a6b'],d:'m³/s',s:0,g:'TCVN 13615:2022. Với diện tích từ 100 km² trở xuống chỉ để tham khảo.'},
+ kb:{n:'Kịch bản nguồn nước 2026–2027',t:'Xã có nguy cơ thiếu nước',q:[['#b2432f','Đã thiếu nước 2025–2026, tiếp tục có nguy cơ'],['#f2a65a','Mới có nguy cơ mùa cạn 2026–2027']],g:'Phụ lục 4, Quyết định 4265/QĐ-BNNMT ngày 12/11/2026, các xã ở Phú Thọ và Sơn La. Lưu vực sông Mã, trong đó có Thượng Cốc và Quyết Thắng, nằm ngoài kịch bản này.'},
  nam:{n:'Mưa vệ tinh, trung bình 1998–2025',t:'Mưa năm',l:'mua',b:[1700,1750,1800,1850,1900],m:['#eef6d6','#c9e8b5','#7fcdbb','#41a5c4','#2368ad','#0c2c72'],d:'mm',s:0,g:'GPM IMERG. Mỗi ô khoảng 11 km.'},
  kho:{n:'Mưa vệ tinh, trung bình 1998–2025',t:'Mưa mùa khô, tháng 11–4',l:'mua',b:[220,230,240,250,270],m:['#eef6d6','#c9e8b5','#7fcdbb','#41a5c4','#2368ad','#0c2c72'],d:'mm',s:0,g:'GPM IMERG. Mỗi ô khoảng 11 km.'},
  h1:{n:'Mưa vệ tinh, trung bình 1998–2025',t:'Mưa tháng 1–6',l:'mua',b:[620,640,660,680,700],m:['#eef6d6','#c9e8b5','#7fcdbb','#41a5c4','#2368ad','#0c2c72'],d:'mm',s:0,g:'GPM IMERG. Mỗi ô khoảng 11 km.'},
@@ -37,7 +38,7 @@ function chugiai(){const c=CD[cd];let h='';if(c.b){c.m.forEach((m,i)=>{const a=c
  else if(c.q)h=c.q.map(q=>`<div><i style="background:${q[0]}"></i>${q[1]}</div>`).join('');$('#cg').innerHTML=h+(c.g?`<p>${c.g}</p>`:'')}
 const hien=(id,v)=>map.getLayer(id)&&map.setLayoutProperty(id,'visibility',v?'visible':'none');
 function doi(){const c=CD[cd];chugiai();if(!map||!map.getLayer('tlv-v'))return;['tlv','mua'].forEach(l=>{const on=c.l===l;hien(l+'-v',on);hien(l+'-l',on);if(on)map.setPaintProperty(l+'-v','fill-color',['case',['==',['get',cd],null],'#d5d9d8',['step',['to-number',['get',cd]],c.m[0],...c.b.flatMap((b,i)=>[b,c.m[i+1]])]])});
- for(const k in D.lop)D.lop[k].forEach(a=>hien('r-'+a[0],k===cd))}
+ for(const k in D.lop)D.lop[k].forEach(a=>hien('r-'+a[0],k===cd));for(const x of['v','l'])hien('kb-'+x,cd==='kb')}
 const dong=(t,r)=>`<b>${t}</b><table>${r.map(x=>`<tr><td>${x[0]}</td><td class="s">${x[1]}</td></tr>`).join('')}</table>`;
 const kh=(p,k,n)=>`${so(p[k],n)} (${so(p[k+'_duoi'],n)}–${so(p[k+'_tren'],n)})`;
 const PU={
@@ -47,9 +48,11 @@ const PU={
  cuara:p=>dong('Cửa ra '+esc(p.ma),[['Sông, suối',esc(p.song)]]),
  tlv:p=>dong(`Tiểu lưu vực ${esc(p.ma)}: ${esc(p.song)}`,[['Diện tích đến cửa ra',so(p.F_toanphan,1)+' km²'],['Cao độ trung bình',so(p.Ztb)+' m'],['Mô đun tháng kiệt, l/s/km²',kh(p,'M_1th',1)],['Q tháng kiệt trung bình',so(p.Q_1th,2)+' m³/s'],['Q tháng kiệt P95%',so(p.Q_1th_P95,2)+' m³/s'],['Dòng chảy năm',so(p.W0,1)+' triệu m³'],['Đỉnh lũ 1%, m³/s',p.Qmax1==null?'–':kh(p,'Qmax1',0)],['Đỉnh lũ 10%, m³/s',p.Qmax10==null?'–':kh(p,'Qmax10',0)]]),
  mua:p=>dong(`Ô mưa ${so(p.lat,2)}°B, ${so(p.lon,2)}°Đ`,[['Mưa năm',so(p.nam)+' mm'],['Mưa tháng 11–4',so(p.kho)+' mm'],['Mưa tháng 1–6',so(p.h1)+' mm']]),
- xa:p=>dong('Xã '+esc(p.ten),[['Diện tích',so(p.DT_km2,1)+' km²'],['Dân số 2025',so(p.DanSo2025)],['Mật độ',so(p.MatDo)+' người/km²'],['Mưa năm (vệ tinh)',so(MUA.xa[p.ten].tk.nam)+' mm']])};
+ kb:p=>dong('Xã, phường '+esc(p.ten)+', '+esc(p.tinh),[['Lưu vực theo văn bản',esc(p.lv)],['Năm 2025–2026',p.cu?'Đã hạn hán, thiếu nước':'Không có tên'],['Mùa cạn 2026–2027','Có nguy cơ thiếu nước']]),
+ xa:p=>dong('Xã '+esc(p.ten),[['Diện tích',so(p.DT_km2,1)+' km²'],['Dân số 2025',so(p.DanSo2025)],['Mật độ',so(p.MatDo)+' người/km²'],['Mưa năm (vệ tinh)',so(MUA.xa[p.ten].tk.nam)+' mm'],['Kịch bản nguồn nước',p.ten==='Quy Đức'?'Sông Hồng – Thái Bình (4265/QĐ-BNNMT)':'Sông Mã (4647/QĐ-BNNMT)']])};
 $('#cd').onchange=e=>{cd=e.target.value;doi()};
 $('#lp').onchange=e=>{const l=e.target.dataset.l;LY[l].forEach(i=>hien(i,e.target.checked));document.querySelectorAll(`#m [data-l="${l}"]`).forEach(x=>x.hidden=!e.target.checked)};
+window.xemKB=()=>{cd='kb';$('#cd').value=cd;doi();$('#bando').scrollIntoView();if(map)map.fitBounds([[104.5,20.35],[105.85,21.35]],{padding:20,duration:900})};
 $('#toi').onclick=e=>{const x=e.target.dataset.x;if(x==null||!map)return;map.fitBounds(x==='*'?RONG:hop(D.xa.features.filter(f=>!x||f.properties.ten===x)),{padding:x==='*'?20:46,duration:900})};
 $('#nen').onclick=e=>{const n=e.target.dataset.n;if(!n)return;document.querySelectorAll('#nen button').forEach(b=>b.setAttribute('aria-pressed',b===e.target));if(map)for(const k of['osm','anh'])hien('n-'+k,k===n)};
 chugiai();
@@ -57,9 +60,9 @@ try{
  const src={},lay=[{id:'bg',type:'background',paint:{'background-color':'#f3f5f4'}}];
  for(const k of['osm','anh']){src[k]={type:'raster',tiles:NEN[k][1],tileSize:256,maxzoom:18,attribution:NEN[k][2]};lay.push({id:'n-'+k,type:'raster',source:k,layout:{visibility:k==='anh'?'visible':'none'},paint:{}})}
  for(const k in D.lop)for(const[n,b]of D.lop[k]){src['r-'+n]={type:'image',url:`anh/lop/${n}.webp`,coordinates:[[b[0],b[3]],[b[2],b[3]],[b[2],b[1]],[b[0],b[1]]]};lay.push({id:'r-'+n,type:'raster',source:'r-'+n,layout:{visibility:'none'},paint:{'raster-opacity':.88,'raster-resampling':'nearest','raster-fade-duration':0}})}
- for(const k of['song2','ho','mua','tlv','lancan','khe','xa','cuara','tram'])src[k]={type:'geojson',data:D[k]};
+ for(const k of['song2','ho','mua','kb','tlv','lancan','khe','xa','cuara','tram'])src[k]={type:'geojson',data:D[k]};
  const V=(id,v)=>({visibility:v?'visible':'none'});
- lay.push({id:'mua-v',type:'fill',source:'mua',layout:V(0,0),paint:{'fill-opacity':.72,'fill-color':'#fff'}},{id:'mua-l',type:'line',source:'mua',layout:V(0,0),paint:{'line-color':'#fff','line-width':1}},
+ lay.push({id:'kb-v',type:'fill',source:'kb',layout:V(0,0),paint:{'fill-opacity':.68,'fill-color':['case',['==',['get','cu'],1],'#b2432f','#f2a65a']}},{id:'kb-l',type:'line',source:'kb',layout:V(0,0),paint:{'line-color':'#fff','line-width':1}},{id:'mua-v',type:'fill',source:'mua',layout:V(0,0),paint:{'fill-opacity':.72,'fill-color':'#fff'}},{id:'mua-l',type:'line',source:'mua',layout:V(0,0),paint:{'line-color':'#fff','line-width':1}},
   {id:'ho-v',type:'fill',source:'ho',paint:{'fill-color':'#1696e0','fill-opacity':.62}},{id:'ho-l',type:'line',source:'ho',paint:{'line-color':'#d8f1ff','line-width':1}},
   {id:'tlv-v',type:'fill',source:'tlv',paint:{'fill-opacity':.76,'fill-color':'#fff'}},{id:'tlv-l',type:'line',source:'tlv',paint:{'line-color':'#3b4a4e','line-width':.9}},
   {id:'lancan-l',type:'line',source:'lancan',layout:V(0,0),paint:{'line-color':'#6b6b6b','line-width':1,'line-dasharray':[4,2]}},
@@ -78,7 +81,7 @@ try{
  D.ho.features.forEach(f=>{const p=f.properties;nhan('ho',p.ten,HO[p.ten].at||[p.nx,p.ny],'nho',p)});
  const co=()=>$('#m').classList.toggle('xa',map.getZoom()<8.6);map.on('zoom',co);co();
  map.on('style.load',doi);
- const TT=['tram-c','cuara-c','ho-v','tlv-v','song2-n','mua-v','xa-n'];
+ const TT=['tram-c','cuara-c','ho-v','tlv-v','song2-n','kb-v','mua-v','xa-n'];
  map.on('click',e=>{const f=map.queryRenderedFeatures(e.point,{layers:TT});if(!f.length)return;f.sort((a,b)=>TT.indexOf(a.layer.id)-TT.indexOf(b.layer.id));mo(e.lngLat,PU[f[0].source](f[0].properties))});
  map.on('mousemove',e=>{map.getCanvas().style.cursor=map.queryRenderedFeatures(e.point,{layers:TT}).length?'pointer':''});
 }catch(e){console.error(e);$('#m').innerHTML='<p style="padding:20px">Trình duyệt này không hiển thị được bản đồ tương tác (cần WebGL). Bộ bản đồ khổ A3 bên dưới vẫn xem được.</p>'}
